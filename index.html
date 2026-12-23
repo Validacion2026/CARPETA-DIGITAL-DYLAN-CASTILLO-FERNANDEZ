@@ -410,10 +410,10 @@
       <!-- 1. IDENTIDAD (IMÁGENES) -->
       <div class="section-title" id="secIdentidadTitulo">Documentos de Identidad</div>
       <div class="docs-list">
-        <button id="btnCedula" class="doc-item" onclick="abrirVisor('Cédula de Ciudadanía', 'cedula.jpg')">
+        <button id="btnCedula" class="doc-item" onclick="abrirVisor(DATOS_TITULAR.tipoDocumento, DATOS_TITULAR.archivoDocumento)">
           <div class="doc-left">
             <span>🪪</span>
-            <span>Cédula de Ciudadanía</span>
+            <span id="txtTipoDocumento">Cédula de Ciudadanía</span>
             <span class="badge-tipo badge-img">FOTO</span>
           </div>
           <span class="doc-arrow">›</span>
@@ -601,10 +601,14 @@
   // PIN inicial por defecto
   const PIN_POR_DEFECTO = "1234";
 
-  // DATOS DEL TITULAR
+  // ==============================================================
+  // DATOS DEL TITULAR Y TIPO DE DOCUMENTO (Cambia aquí fácilmente)
+  // ==============================================================
   const DATOS_TITULAR = {
     nombre: "DYLAN CASTILLO FERNANDEZ",
     identificacion: "CAFD150121HVZSRYA2",
+    tipoDocumento: "CURP", // <-- Cambia a "CURP", "DNI", "INE", etc.
+    archivoDocumento: "curp.jpg",        // <-- Cambia a "curp.jpg" si subes una CURP
     entidad: "TRASCENDIENDO FRONTERAS - GEMMA Y NUBIA",
     estado: "VERIFICADO / ACTIVO"
   };
@@ -627,7 +631,7 @@
     tieneVouchersQFS: false,
     tieneVouchersSalvandoVidas: false,
     tieneVouchersArita: false,
-    tieneContrarecibos: false,
+    tieneContrarecibos: true,
 
     // Contratos y Documentos
     tieneContratos: false,
@@ -642,6 +646,12 @@
   }
 
   function aplicarConfiguracionDocumentos() {
+    // Actualiza dinámicamente el nombre del documento (Cédula, CURP, etc.)
+    const txtDoc = document.getElementById("txtTipoDocumento");
+    if (txtDoc) {
+      txtDoc.innerText = DATOS_TITULAR.tipoDocumento;
+    }
+
     const mapa = [
       { id: "btnCedula", activo: DOCUMENTOS_ACTIVOS.tieneCedula },
       { id: "btnPasaporte", activo: DOCUMENTOS_ACTIVOS.tienePasaporte },
@@ -873,7 +883,7 @@
 
     const listaDocumentos = [
       // Identidad
-      { nombre: "Cédula de Ciudadanía (Soporte biométrico)", archivo: "cedula.jpg", tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tieneCedula },
+      { nombre: `${DATOS_TITULAR.tipoDocumento} (Soporte biométrico)`, archivo: DATOS_TITULAR.archivoDocumento, tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tieneCedula },
       { nombre: "Pasaporte Oficial Vigente", archivo: "pasaporte.jpg", tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tienePasaporte },
       // Vouchers
       { nombre: "Vouchers de Participación", archivo: "vouchers.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchers },
